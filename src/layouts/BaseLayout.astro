@@ -79,7 +79,8 @@ const softwareApplicationSchema = {
   "@id": `${siteRootUrl}#software`,
   name: "AI-Tadpole-OS",
   applicationCategory: "DeveloperApplication",
-  operatingSystem: "Windows 11, macOS 13+, Linux (Ubuntu 22.04+)",
+  operatingSystem:
+    "Windows 11, macOS 13+, Linux (Ubuntu 22.04+), Android Companion",
   downloadUrl: "https://github.com/DDS-Solutions/AI-TadPole-OS/releases/latest",
   releaseNotes: "https://github.com/DDS-Solutions/AI-TadPole-OS/releases",
   softwareVersion: "1.1.464",
@@ -102,26 +103,27 @@ const softwareApplicationSchema = {
 const routeSegment = Astro.url.pathname
   .replace(basePath, "")
   .replace(/\//g, "");
-const breadcrumbSchema = routeSegment
-  ? {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteRootUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: title.split("—")[0].split("|")[0].trim() || routeSegment,
-          item: canonicalUrl,
-        },
-      ],
-    }
-  : null;
+const breadcrumbSchema =
+  routeSegment && !noIndex
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: siteRootUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: title.split("—")[0].split("|")[0].trim() || routeSegment,
+            item: canonicalUrl,
+          },
+        ],
+      }
+    : null;
 
 const formattedFaqSchema = faqSchema?.length
   ? {

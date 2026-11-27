@@ -352,6 +352,14 @@ requireCondition(
     ),
   "Industry template metrics match the 342-persona / 81-template / 38-industry catalog",
 );
+requireCondition(
+  publicText.includes("Axum 0.8") &&
+    publicText.includes("1.91+") &&
+    !/Axum 0\.7|Rust 1\.99\+|\$O\(N\)\$|npm run engine && npm run dev/.test(
+      publicText,
+    ),
+  "Core runtime specifications align with AI-TadPole-OS (Axum 0.8, Rust 1.91+, non-blocking quickstart, clean O(N) text)",
+);
 
 // Mathematical WCAG AA Relative Luminance & Contrast Verification (anti-slop standard R-25)
 function srgbToLinear(c) {

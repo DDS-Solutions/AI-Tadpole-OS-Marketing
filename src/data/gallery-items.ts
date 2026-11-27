@@ -227,9 +227,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     height: 905,
     badge: "Zero-Trust Shield",
     description:
-      "Defense-in-depth dashboard enforcing air-gapped security policies, memory safety, and cryptographic session authorization.",
+      "Defense-in-depth dashboard for RequireAdmin RBAC, Privacy Shield local provider routing, Ed25519 operator signing, and cryptographic session authorization.",
     details:
-      "Allows operators to import ephemeral in-memory Ed25519 signing keys, monitor real-time agent memory quotas, track Merkle chain integrity, and audit defense metrics.",
+      "Allows operators to import ephemeral in-memory Ed25519 signing keys, monitor agent memory quotas, inspect Merkle chain integrity, and configure Privacy Shield local routing plus TADPOLE_SNAP_V2 encrypted backups.",
     keyFeatures: [
       "Operator Ed25519 signing key import (memory-only retention)",
       "Deterministic Merkle integrity scoring for system states",

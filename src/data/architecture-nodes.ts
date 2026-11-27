@@ -41,7 +41,7 @@ export const architectureNodes: Record<string, ArchitectureNode> = {
     subTitle: "Layer 2: Intelligence Orchestration",
     badge: "LOGIC_LAYER",
     description:
-      "The sovereign brain. Agent 99 evaluates directives, coordinates the 62-node agent roster, routes tasks across primary/secondary/tertiary model slots, and executes autonomous self-annealing to extract architectural wisdom into institutional memory.",
+      "The sovereign brain. Agent 99 evaluates directives, coordinates the 64 baseline agent profiles, routes tasks across primary/secondary/tertiary model slots, and executes autonomous self-annealing to extract architectural wisdom into institutional memory.",
     specs: [
       { label: "Routing Logic", val: "Semantic Intent & DAG Sorting" },
       { label: "Model Fallback", val: "Tri-Slot Redundancy (BYOK / Ollama)" },
@@ -62,10 +62,10 @@ export const architectureNodes: Record<string, ArchitectureNode> = {
     subTitle: "Layer 3: High-Performance Runtime",
     badge: "EXECUTION_LAYER",
     description:
-      "Built with Axum 0.7 and Tokio, the execution engine handles asynchronous swarm concurrency with sub-millisecond telemetry. It runs deterministic Python/Rust tools with strict process sandboxing and fast-fail state validation.",
+      "Built with Axum 0.8 and Tokio, the execution engine handles asynchronous swarm concurrency with sub-millisecond telemetry and zero production unwrap() panics. It runs deterministic Python/Rust tools with process sandboxing, command guards, and Git worktree isolation.",
     specs: [
       { label: "Async Runtime", val: "Tokio Multi-Threaded" },
-      { label: "Web Framework", val: "Axum 0.7 Engine" },
+      { label: "Web Framework", val: "Axum 0.8 Engine" },
       { label: "Telemetry Pipeline", val: "10Hz MessagePack Stream" },
       { label: "Persistence", val: "Transactional SQLite Atomicity" },
     ],
@@ -82,12 +82,12 @@ export const architectureNodes: Record<string, ArchitectureNode> = {
     subTitle: "Zero-Trust Governance & ADG v2",
     badge: "TRUST_LAYER",
     description:
-      "The zero-trust gatekeeper. Sapphire Shield intercepts high-consequence capability requests (filesystem mutation, budget spend, shell execution) and routes them to the human operator for cryptographically verified approval with SHA-256 Merkle audit chains.",
+      "The zero-trust gatekeeper. Sapphire Shield intercepts high-consequence capability requests (filesystem mutation, budget spend, shell execution) behind RequireAdmin RBAC and routes them to desktop or Android companion operators for signed approval with SHA-256 Merkle audit chains.",
     specs: [
-      { label: "Auth Protocol", val: "Merkle-Proof Signed Receipts" },
-      { label: "Gate Type", val: "Zero-Trust Capability Intercept" },
+      { label: "Auth Protocol", val: "Merkle Receipts & RequireAdmin RBAC" },
+      { label: "Remote Oversight", val: "QR Pairing & Android Biometrics" },
       { label: "Integrity Engine", val: "Active Doc Guard (ADG v2)" },
-      { label: "Fail-Closed Gate", val: "FR-11 Multi-Tenant Isolation" },
+      { label: "Fail-Closed Gate", val: "FR-11 Plane 2 & TADPOLE_SNAP_V2" },
     ],
     code: `fn verify_governance(proof: &MerkleProof, tx: &Transaction) -> bool {
   let root = state.get_audit_root();
@@ -96,16 +96,16 @@ export const architectureNodes: Record<string, ArchitectureNode> = {
   },
   memory: {
     icon: "💾",
-    title: "LanceDB & OKF Vault",
+    title: "Graph, SQLite & LanceDB Vault",
     subTitle: "Long-Term Sovereign Memory",
     badge: "DATA_LAYER",
     description:
-      "Embedded vector database paired with relational metadata indexing the Open Knowledge Format (OKF) specification. Combines 768-dimensional IVF-PQ embeddings with Tree-sitter AST symbol graphs and $O(N)$ linear context compaction.",
+      "Split-brain knowledge vault pairing default petgraph intelligence and SQLite/BM25 lexical search with optional LanceDB dense vector storage (--features vector-memory). Indexes Open Knowledge Format (OKF) records across three Force-Graph HUD modes with O(N) linear context compaction.",
     specs: [
-      { label: "Vector Store", val: "LanceDB (768-dim, IVF-PQ)" },
-      { label: "Code Graph", val: "Tree-sitter AST (7k+ symbols)" },
-      { label: "Compactor", val: "O(N) Linear Context Filter" },
-      { label: "Dual-Write", val: "Atomic SQLite + LanceDB" },
+      { label: "Default Retrieval", val: "petgraph + SQLite/BM25" },
+      { label: "Optional Vectors", val: "LanceDB (768-dim, vector-memory)" },
+      { label: "Code Graph", val: "Tree-sitter AST (Symbols / Memory / OKF)" },
+      { label: "Compactor", val: "O(N) Linear & Tiered Compaction" },
     ],
     code: `let table = lancedb.open_table("sovereign_mem")
   .search(query_vector)

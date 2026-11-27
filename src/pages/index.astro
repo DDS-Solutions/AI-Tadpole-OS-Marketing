@@ -13,12 +13,12 @@ const homeFaqSchema = [
   {
     question: "What is AI-Tadpole-OS?",
     answer:
-      "AI-Tadpole-OS is a local-first, sovereign multi-agent swarm runtime written in Rust (Axum/Tokio) and React 19 (Tauri) released under Plane 1 GA. It deterministically separates human directives, autonomous orchestration, and compiled execution across 62+ registered agents.",
+      "AI-Tadpole-OS is a local-first, sovereign multi-agent swarm runtime written in Rust (Axum 0.8 + Tokio) and React 19 (Tauri 2) released under Plane 1 GA. It deterministically separates human directives, autonomous orchestration, and compiled execution across 64 baseline agent profiles.",
   },
   {
     question: "Does AI-Tadpole-OS require cloud connectivity to operate?",
     answer:
-      "No. The core runtime is local-first by default. It executes directly on your hardware with embedded LanceDB vector storage (768-dim IVF-PQ), local SQLite indexing, and support for local LLM endpoints (Ollama) or configurable Bring-Your-Own-Key cloud providers.",
+      "No. The core runtime is local-first by default, combining petgraph Graph Intelligence with SQLite/BM25 storage (and optional --features vector-memory LanceDB dense vectors) plus local LLM endpoints (Ollama). When cloud providers are configured, request content is sent to that provider; use host/network controls for a disconnected boundary.",
   },
   {
     question:
@@ -29,17 +29,17 @@ const homeFaqSchema = [
   {
     question: "What is the Active Documentation Guard (ADG v2)?",
     answer:
-      "ADG v2 is an automated integrity engine that verifies synchronization across human prose, machine-derived witness manifests (adg.manifest.json), and executable test invariants in tests/invariants/ to eliminate documentation and architectural drift.",
+      "ADG v2 is an automated integrity engine that verifies synchronization across human prose, machine-derived witness manifests (adg.manifest.json, 211+ witnessed files), and executable test invariants in tests/invariants/ to eliminate documentation and architectural drift.",
   },
   {
     question: "What is the Sapphire Shield governance system?",
     answer:
-      "Sapphire Shield is a zero-trust capability intercept gate. It flags high-consequence operations (shell commands, budget spending, code mutation) for cryptographic human operator approval before execution, logging immutable SHA-256 Merkle audit chains.",
+      "Sapphire Shield is a zero-trust capability intercept gate backed by RequireAdmin RBAC (NEURAL_ADMIN_TOKEN), TADPOLE_SNAP_V2 encrypted backups, and hardware-backed Android companion biometric approvals. It flags high-consequence operations (shell commands, budget spending, code mutation) for operator approval and SHA-256 Merkle audit chains.",
   },
   {
     question: "What platforms and operating systems are supported?",
     answer:
-      "AI-Tadpole-OS provides self-contained release bundles for Windows 11 (x64 setup executable), macOS 13+ Universal (Apple Silicon M1-M4 & Intel x86_64 DMG), and Linux (Ubuntu 22.04+ .deb and portable binaries), requiring 16 GB RAM and 4+ CPU cores.",
+      "AI-Tadpole-OS provides self-contained release bundles for Windows 11 (x64 .exe/.msi), macOS 13+ Universal (Apple Silicon M1-M4 & Intel x86_64 .dmg; ad-hoc signed), Linux (Ubuntu 22.04+ .deb and .AppImage), and a native Android Jetpack Compose companion app for remote oversight.",
   },
   {
     question: "How do the Industry Templates Catalog and Swarm Architect work?",

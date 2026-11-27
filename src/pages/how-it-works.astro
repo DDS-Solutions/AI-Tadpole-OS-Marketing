@@ -140,7 +140,7 @@ const articleMetadata = {
             Rust Core Engine
           </div>
           <div class="text-[11px] text-zinc-400 font-light">
-            Axum/Tokio & FuturesUnordered
+            Axum 0.8 / Tokio &amp; FuturesUnordered
           </div>
         </button>
 
@@ -162,7 +162,7 @@ const articleMetadata = {
             Sapphire Shield
           </div>
           <div class="text-[11px] text-zinc-400 font-light">
-            Zero-Trust HITL & Merkle Proofs
+            Zero-Trust HITL &amp; Merkle Proofs
           </div>
         </button>
 
@@ -184,7 +184,7 @@ const articleMetadata = {
             LanceDB GraphRAG
           </div>
           <div class="text-[11px] text-zinc-400 font-light">
-            IKS Vectors & 768-dim Embeddings
+            SQLite/BM25 + Optional LanceDB
           </div>
         </button>
       </div>
@@ -200,20 +200,20 @@ const articleMetadata = {
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div class="flex items-center gap-3">
             <span class="text-3xl" x-text="nodes[selectedNode].icon">
-              📜
+              {architectureNodes.directive.icon}
             </span>
             <div>
               <h3
                 class="text-2xl font-bold text-white font-outfit"
                 x-text="nodes[selectedNode].title"
               >
-                Directives SOP
+                {architectureNodes.directive.title}
               </h3>
               <p
                 class="text-xs font-mono text-emerald-400"
                 x-text="nodes[selectedNode].subTitle"
               >
-                Layer 1: Instruction Set
+                {architectureNodes.directive.subTitle}
               </p>
             </div>
           </div>
@@ -222,7 +222,7 @@ const articleMetadata = {
             class="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-xs text-zinc-300 font-bold"
             x-text="nodes[selectedNode].badge"
           >
-            INPUT_LAYER
+            {architectureNodes.directive.badge}
           </span>
         </div>
 
@@ -230,9 +230,7 @@ const articleMetadata = {
           class="text-base text-zinc-300 font-light leading-relaxed"
           x-text="nodes[selectedNode].description"
         >
-          The entry point of the sovereign engine. Directives are authored in
-          Markdown and YAML, ensuring business logic is human-readable and
-          machine-executable.
+          {architectureNodes.directive.description}
         </p>
 
         <div class="grid md:grid-cols-2 gap-6">
@@ -245,13 +243,13 @@ const articleMetadata = {
                 class="text-zinc-400"
                 x-text="nodes[selectedNode].specs[0].label"
               >
-                Parsing Engine
+                {architectureNodes.directive.specs[0].label}
               </span>
               <span
                 class="text-white font-bold"
                 x-text="nodes[selectedNode].specs[0].val"
               >
-                Tree-sitter / YAML-rs
+                {architectureNodes.directive.specs[0].val}
               </span>
             </div>
             <div class="flex justify-between items-center py-2 border-b border-white/5">
@@ -259,13 +257,13 @@ const articleMetadata = {
                 class="text-zinc-400"
                 x-text="nodes[selectedNode].specs[1].label"
               >
-                Validation
+                {architectureNodes.directive.specs[1].label}
               </span>
               <span
                 class="text-white font-bold"
                 x-text="nodes[selectedNode].specs[1].val"
               >
-                Schema-Strict
+                {architectureNodes.directive.specs[1].val}
               </span>
             </div>
             <div class="flex justify-between items-center py-2 border-b border-white/5">
@@ -273,13 +271,13 @@ const articleMetadata = {
                 class="text-zinc-400"
                 x-text="nodes[selectedNode].specs[2].label"
               >
-                Hot-Reload
+                {architectureNodes.directive.specs[2].label}
               </span>
               <span
                 class="text-white font-bold"
                 x-text="nodes[selectedNode].specs[2].val"
               >
-                Instant (FS-Watch)
+                {architectureNodes.directive.specs[2].val}
               </span>
             </div>
             <div class="flex justify-between items-center py-2 border-b border-white/5">
@@ -287,13 +285,13 @@ const articleMetadata = {
                 class="text-zinc-400"
                 x-text="nodes[selectedNode].specs[3].label"
               >
-                Control Mapping
+                {architectureNodes.directive.specs[3].label}
               </span>
               <span
                 class="text-white font-bold"
                 x-text="nodes[selectedNode].specs[3].val"
               >
-                Deployment-Dependent
+                {architectureNodes.directive.specs[3].val}
               </span>
             </div>
           </div>
@@ -305,12 +303,7 @@ const articleMetadata = {
             <pre
               class="p-4 rounded-xl bg-black border border-white/10 font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed"
               x-text="nodes[selectedNode].code"
-            >struct Directive &lbrace;
-  id: Uuid,
-  sop_version: String,
-  parameters: HashMap&lt;String, Value&gt;,
-  constraints: Vec&lt;Constraint&gt;,
-&rbrace;</pre>
+            >{architectureNodes.directive.code}</pre>
           </div>
         </div>
       </div>
@@ -711,8 +704,8 @@ const articleMetadata = {
             Local Ollama Engine
           </h3>
           <p class="text-zinc-400 text-xs font-light leading-relaxed">
-            Local qwen2.5-coder / llama3.3 models running air-gapped on hardware
-            GPU/NPU acceleration.
+            Local gemma4 (e4b / 12b / 31b), qwen2.5-coder, or llama3.3 models
+            running locally on hardware GPU/NPU acceleration.
           </p>
           <div class="p-3 rounded bg-black border border-white/5 text-[11px] text-emerald-300">
             Latency: Local-direct | Cost: No metered API charge
@@ -796,33 +789,33 @@ const articleMetadata = {
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 p-4 items-start sm:items-center">
-            <div class="font-bold text-white">Vector Search (LanceDB)</div>
+            <div class="font-bold text-white">Graph &amp; Vector Retrieval</div>
             <div>
               <span class="sm:hidden text-[10px] uppercase tracking-wider text-zinc-500 mr-1.5">
                 Target:
               </span>
-              768-dim text-embedding-004
+              SQLite/BM25 + Optional LanceDB
             </div>
             <div class="text-cyan-400 font-bold">
               <span class="sm:hidden text-[10px] uppercase tracking-wider text-zinc-500 font-normal mr-1.5">
                 Runtime:
               </span>
-              Direct Vector Indexing
+              petgraph + --features vector-memory
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 p-4 items-start sm:items-center">
-            <div class="font-bold text-white">Active Doc Guard (ADG-01)</div>
+            <div class="font-bold text-white">Active Doc Guard (ADG v2)</div>
             <div>
               <span class="sm:hidden text-[10px] uppercase tracking-wider text-zinc-500 mr-1.5">
                 Target:
               </span>
-              Symbol Gate Static Analysis
+              3-Layer Claim &amp; AST Governance
             </div>
             <div class="text-purple-400 font-bold">
               <span class="sm:hidden text-[10px] uppercase tracking-wider text-zinc-500 font-normal mr-1.5">
                 Runtime:
               </span>
-              Symbol Gate Validation
+              211+ Witnessed Files (0 Drift)
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 p-4 items-start sm:items-center">
@@ -879,11 +872,13 @@ const articleMetadata = {
             </li>
             <li class="flex flex-wrap items-center justify-between gap-1.5 py-1.5 border-b border-white/5">
               <span class="text-zinc-400">Rust Toolchain</span>
-              <span class="text-emerald-400 font-semibold">1.99+ (Stable)</span>
+              <span class="text-emerald-400 font-semibold">1.91+ (Stable)</span>
             </li>
             <li class="flex flex-wrap items-center justify-between gap-1.5 py-1.5 border-b border-white/5">
               <span class="text-zinc-400">Node.js Engine</span>
-              <span class="text-cyan-400 font-semibold">&gt;= 22.0.0</span>
+              <span class="text-cyan-400 font-semibold">
+                22.22.2+ / 24.15.0+ / 26+
+              </span>
             </li>
             <li class="flex flex-wrap items-center justify-between gap-1.5 py-1.5">
               <span class="text-zinc-400">Hardware Profile</span>
@@ -903,17 +898,19 @@ const articleMetadata = {
           <div class="space-y-3 font-mono text-xs min-w-0 max-w-full">
             <div>
               <div class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">
-                1. Clone &amp; Enter Repository
+                1. Clone &amp; Configure Environment
               </div>
               <pre class="p-2.5 rounded-lg bg-black border border-white/10 text-emerald-300 overflow-x-auto leading-relaxed max-w-full whitespace-pre-wrap break-all sm:whitespace-pre">git clone https://github.com/DDS-Solutions/AI-TadPole-OS.git
-cd AI-TadPole-OS</pre>
+cd AI-TadPole-OS &amp;&amp; npm install &amp;&amp; cp .env.example .env</pre>
             </div>
             <div>
               <div class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-1">
-                2. Build &amp; Verify Runtime
+                2. Start Engine &amp; Dashboard (Two Terminals)
               </div>
-              <pre class="p-2.5 rounded-lg bg-black border border-white/10 text-cyan-300 overflow-x-auto leading-relaxed max-w-full whitespace-pre-wrap break-all sm:whitespace-pre">npm install
-npm run engine &amp;&amp; npm run dev</pre>
+              <pre class="p-2.5 rounded-lg bg-black border border-white/10 text-cyan-300 overflow-x-auto leading-relaxed max-w-full whitespace-pre-wrap break-all sm:whitespace-pre"># Terminal A (Rust Axum 0.8 kernel, port 8000)
+npm run engine
+# Terminal B (React 19 dashboard, port 5173)
+npm run dev</pre>
             </div>
           </div>
         </div>
@@ -929,16 +926,16 @@ npm run engine &amp;&amp; npm run dev</pre>
         Clone the runtime repository and start building autonomous,
         privacy-first multi-agent systems on your own hardware.
       </p>
-      <div class="flex justify-center gap-4 pt-2 font-mono text-xs font-bold">
+      <div class="flex flex-wrap justify-center gap-4 pt-2 font-mono text-xs font-bold">
         <a
           href="https://github.com/DDS-Solutions/AI-TadPole-OS"
-          class="px-8 py-3.5 bg-white text-zinc-950 rounded-xl hover:bg-zinc-200 transition-all uppercase tracking-wider"
+          class="min-h-11 inline-flex items-center justify-center px-8 py-3 bg-white text-zinc-950 rounded-xl hover:bg-zinc-200 transition-all uppercase tracking-wider"
         >
           Clone Runtime Repo
         </a>
         <a
           href={`${basePath}/mission/`}
-          class="px-8 py-3.5 border border-white/20 bg-white/5 text-white rounded-xl hover:border-emerald-400 hover:text-emerald-300 transition-all uppercase tracking-wider"
+          class="min-h-11 inline-flex items-center justify-center px-8 py-3 border border-white/20 bg-white/5 text-white rounded-xl hover:border-emerald-400 hover:text-emerald-300 transition-all uppercase tracking-wider"
         >
           Launch Mission Demo ➔
         </a>

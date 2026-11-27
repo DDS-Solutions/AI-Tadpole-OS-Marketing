@@ -130,8 +130,9 @@ for (const page of pages) {
     `${page.name} uses a stable SoftwareApplication identity`,
   );
   requireCondition(
-    html.includes('og:image:width" content="1200"') &&
-      html.includes('og:image:height" content="630"'),
+    html.includes('og:image:type" content="image/gif"') &&
+      html.includes('og:image:width" content="1200"') &&
+      html.includes('og:image:height" content="633"'),
     `${page.name} declares social-card dimensions`,
   );
 
@@ -263,7 +264,7 @@ const requiredAssets = [
   "assets/brand/tadpole-mark-48.png",
   "assets/brand/tadpole-mark-96.png",
   "assets/brand/tadpole-mark-192.png",
-  "assets/brand/ai-tadpole-os-social-card.jpg",
+  "assets/brand/ai-tadpole-os-social-card.gif",
   "assets/real_os_dashboard.png",
   "assets/real_os_nodes.png",
   "assets/real_os_oversight.png",
@@ -287,7 +288,7 @@ const sizeOf = (rel) => {
   return fs.existsSync(p) ? fs.statSync(p).size : 0;
 };
 const headerMarkBytes = sizeOf("assets/brand/tadpole-mark-96.png");
-const socialCardBytes = sizeOf("assets/brand/ai-tadpole-os-social-card.jpg");
+const socialCardBytes = sizeOf("assets/brand/ai-tadpole-os-social-card.gif");
 const totalBuildBytes = allBuiltFiles.reduce(
   (total, file) => total + (fs.existsSync(file) ? fs.statSync(file).size : 0),
   0,
@@ -297,8 +298,8 @@ requireCondition(
   `Header mark is within 50 KiB (${(headerMarkBytes / 1024).toFixed(1)} KiB)`,
 );
 requireCondition(
-  socialCardBytes > 0 && socialCardBytes < 300 * 1024,
-  `Social card is within 300 KiB (${(socialCardBytes / 1024).toFixed(1)} KiB)`,
+  socialCardBytes > 0 && socialCardBytes < 2 * 1024 * 1024,
+  `Social card is within 2 MiB (${(socialCardBytes / 1024).toFixed(1)} KiB)`,
 );
 requireCondition(
   totalBuildBytes < 8 * 1024 * 1024,

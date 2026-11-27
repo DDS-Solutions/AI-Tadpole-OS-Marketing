@@ -40,7 +40,7 @@ const canonicalPath = Astro.url.pathname.endsWith("/")
   : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(canonicalPath, Astro.url.origin).href;
 const socialImageUrl = new URL(
-  `${basePath}/assets/brand/ai-tadpole-os-social-card.jpg`,
+  `${basePath}/assets/brand/ai-tadpole-os-social-card.gif`,
   Astro.url.origin,
 ).href;
 
@@ -186,9 +186,9 @@ const formattedArticleSchema = articleSchema
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content="image/gif" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="633" />
     <meta
       property="og:image:alt"
       content="AI-Tadpole-OS local-first multi-agent runtime"
